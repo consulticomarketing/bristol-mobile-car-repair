@@ -1,36 +1,44 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Bristol Mobile Car Repair
+
+A conversion-focused marketing site for Bristol Mobile Car Repair — mobile mechanic services across Bristol and surrounding areas.
+
+## Stack
+
+- Next.js 14 (App Router)
+- TypeScript
+- Tailwind CSS
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+npm install
+cp .env.local.example .env.local
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Environment Variables
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Variable | Description |
+|----------|-------------|
+| `NEXT_PUBLIC_SITE_URL` | Production URL (default: `https://carrepairbristol.co.uk`) |
 
-## Learn More
+## Contact & CTAs
 
-To learn more about Next.js, take a look at the following resources:
+All WhatsApp links point to **07802 415533** (`https://wa.me/447802415533`). Call links use the landline **0117 235 1625**.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Booking and contact forms open WhatsApp with a prefilled message — no backend required.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Deployment
 
-## Deploy on Vercel
+1. Deploy to [Vercel](https://vercel.com) (recommended) or your preferred host
+2. Set `NEXT_PUBLIC_SITE_URL` to your production domain
+3. Point **carrepairbristol.co.uk** DNS to your deployment
+4. Test on mobile: sticky WhatsApp bar, floating button, tel: links, and form submissions
+5. Submit sitemap at `/sitemap.xml` in Google Search Console
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Pages
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `/` — Home (hero, services, why choose us, service area, contact CTAs)
+- `/book` — Booking request form + general contact form (both via WhatsApp)

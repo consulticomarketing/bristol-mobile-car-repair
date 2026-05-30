@@ -9,8 +9,23 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        background: "var(--background)",
-        foreground: "var(--foreground)",
+        navy: {
+          DEFAULT: "#102A50",
+          dark: "#0a1f3d",
+          light: "#1a3a6b",
+        },
+        brand: {
+          red: "#E31E24",
+          "red-dark": "#c4191f",
+        },
+        whatsapp: {
+          DEFAULT: "#25D366",
+          dark: "#1da851",
+        },
+      },
+      fontFamily: {
+        display: ["var(--font-barlow-condensed)", "sans-serif"],
+        body: ["var(--font-barlow)", "sans-serif"],
       },
     },
   },
