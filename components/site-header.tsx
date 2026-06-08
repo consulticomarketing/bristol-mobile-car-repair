@@ -6,26 +6,26 @@ import { PhoneIcon, WhatsAppIcon } from "@/components/icons";
 export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 border-b border-navy/10 bg-white shadow-sm">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 md:px-6">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4 md:px-6">
         <Link href="/" className="flex shrink-0 items-center gap-3">
           <Image
             src="/logo.png"
             alt={siteConfig.name}
-            width={56}
-            height={56}
-            className="h-12 w-12 object-contain md:h-14 md:w-14"
+            width={80}
+            height={80}
+            className="h-16 w-16 object-contain md:h-20 md:w-20"
             priority
           />
-          <span className="hidden font-display text-lg font-bold uppercase italic leading-tight text-navy sm:block">
-            {siteConfig.name}
+          <span className="hidden flex-col md:flex">
+            <span className="font-script text-2xl leading-tight text-navy">{siteConfig.tagline}</span>
           </span>
         </Link>
 
         <nav className="hidden items-center gap-6 md:flex" aria-label="Main navigation">
-          <Link href="/" className="text-sm font-semibold uppercase tracking-wide text-navy hover:text-brand-red">
+          <Link href="/" className="text-sm font-semibold text-navy hover:text-brand-red">
             Home
           </Link>
-          <Link href="/book" className="text-sm font-semibold uppercase tracking-wide text-navy hover:text-brand-red">
+          <Link href="/book" className="text-sm font-semibold text-navy hover:text-brand-red">
             Book
           </Link>
         </nav>

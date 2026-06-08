@@ -4,12 +4,10 @@ import { ServiceIcon, WhatsAppIcon } from "@/components/icons";
 
 export function ServicesSection() {
   return (
-    <section className="bg-navy py-16 text-white md:py-20">
+    <section className="bg-white py-16 md:py-20">
       <div className="mx-auto max-w-6xl px-4 md:px-6">
-        <h2 className="font-display text-3xl font-bold uppercase tracking-tight md:text-4xl">
-          Services We Offer
-        </h2>
-        <p className="mt-3 max-w-2xl text-white/80">
+        <h2 className="section-heading-friendly">Services we offer</h2>
+        <p className="mt-3 max-w-2xl text-navy/70">
           Professional mobile mechanic services across {siteConfig.serviceArea.toLowerCase()}.
         </p>
 
@@ -17,11 +15,11 @@ export function ServicesSection() {
           {services.map((service) => (
             <article
               key={service.title}
-              className="rounded-lg border border-white/10 bg-navy-light/50 p-6 transition-colors hover:border-brand-red/50"
+              className="card-light p-6 transition-colors hover:border-brand-red/30 hover:shadow-md"
             >
               <ServiceIcon name={service.icon} className="h-8 w-8 text-brand-red" />
-              <h3 className="mt-4 font-display text-lg font-bold uppercase">{service.title}</h3>
-              <p className="mt-2 text-sm text-white/75">{service.description}</p>
+              <h3 className="mt-4 font-display text-lg font-bold text-navy">{service.title}</h3>
+              <p className="mt-2 text-sm text-navy/70">{service.description}</p>
             </article>
           ))}
         </div>
@@ -36,8 +34,8 @@ export function ServicesSection() {
             <WhatsAppIcon className="h-5 w-5" />
             Message us on WhatsApp
           </a>
-          <Link href="/book" className="btn-secondary border-white/30">
-            Book a Time Slot
+          <Link href="/book" className="btn-secondary">
+            Book a time slot
           </Link>
         </div>
       </div>

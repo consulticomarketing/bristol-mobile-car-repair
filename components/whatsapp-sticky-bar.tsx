@@ -1,6 +1,6 @@
 "use client";
 
-import { siteConfig, whatsappUrl } from "@/lib/site-config";
+import { whatsappUrl } from "@/lib/site-config";
 import { WhatsAppIcon } from "@/components/icons";
 
 export function WhatsAppStickyBar() {
@@ -13,8 +13,9 @@ export function WhatsAppStickyBar() {
         className="mx-auto flex max-w-6xl items-center justify-center gap-3 px-4 py-3 text-white transition-colors hover:bg-whatsapp-dark"
       >
         <WhatsAppIcon className="h-6 w-6 shrink-0" />
-        <span className="font-display text-sm font-bold uppercase tracking-wide md:text-base">
-          Chat on WhatsApp — {siteConfig.whatsappPhone}
+        <span className="text-sm font-semibold md:text-base">
+          <span className="md:hidden">Chat with us</span>
+          <span className="hidden md:inline">Chat with us — friendly, quick response</span>
         </span>
       </a>
     </div>

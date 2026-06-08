@@ -1,41 +1,51 @@
 import Link from "next/link";
 import { siteConfig, whatsappUrl } from "@/lib/site-config";
-import { PhoneIcon, WhatsAppIcon } from "@/components/icons";
+import { LocationIcon, PhoneIcon, WhatsAppIcon } from "@/components/icons";
 
 export function ContactCtaBlock() {
   return (
-    <section className="bg-navy py-16 text-white md:py-20">
-      <div className="mx-auto max-w-6xl px-4 text-center md:px-6">
-        <WhatsAppIcon className="mx-auto h-14 w-14 text-whatsapp" />
-        <h2 className="mt-4 font-display text-3xl font-bold uppercase tracking-tight md:text-4xl">
-          Contact Us Today
-        </h2>
-        <p className="mt-3 text-lg text-white/80">
-          Get in touch on WhatsApp or give us a call — we&apos;re ready to help.
-        </p>
-        <p className="mt-6 font-display text-4xl font-bold tracking-tight text-white md:text-5xl">
-          {siteConfig.whatsappPhone}
-        </p>
-        <p className="mt-2 text-sm text-white/70">
-          Or call us on {siteConfig.phone}
-        </p>
+    <section className="border-t border-navy/10">
+      <div className="mx-auto grid max-w-6xl md:grid-cols-3">
+        {/* Left — navy column */}
+        <div className="flex flex-col items-center bg-navy px-6 py-12 text-center text-white md:items-center md:py-16">
+          <PhoneIcon className="h-10 w-10 text-brand-red" />
+          <p className="mt-4 font-script text-2xl">{siteConfig.tagline}</p>
+          <p className="mt-3 text-sm text-white/80">
+            Home · Work · On site
+            <br />
+            at a time that suits you
+          </p>
+          <a href={siteConfig.phoneTel} className="btn-primary mt-8 w-full max-w-xs">
+            <PhoneIcon className="h-5 w-5" />
+            Call {siteConfig.phone}
+          </a>
+        </div>
 
-        <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row sm:flex-wrap">
+        {/* Centre — WhatsApp */}
+        <div className="flex flex-col items-center bg-gray-50 px-6 py-12 text-center md:py-16">
+          <WhatsAppIcon className="h-12 w-12 text-whatsapp" />
+          <p className="mt-4 font-display text-3xl font-bold text-navy md:text-4xl">
+            {siteConfig.whatsappPhone}
+          </p>
+          <p className="mt-2 text-sm text-navy/70">{siteConfig.whatsappSubtext}</p>
           <a
             href={whatsappUrl()}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn-whatsapp w-full text-base sm:w-auto"
+            className="btn-whatsapp mt-8 w-full max-w-xs"
           >
             <WhatsAppIcon className="h-5 w-5" />
-            WhatsApp Us
+            Chat on WhatsApp
           </a>
-          <a href={siteConfig.phoneTel} className="btn-secondary w-full text-base sm:w-auto">
-            <PhoneIcon className="h-5 w-5" />
-            Call Now
-          </a>
-          <Link href="/book" className="btn-primary w-full text-base sm:w-auto">
-            Book a Time Slot
+        </div>
+
+        {/* Right — service area */}
+        <div className="flex flex-col items-center bg-white px-6 py-12 text-center md:py-16">
+          <LocationIcon className="h-10 w-10 text-navy" />
+          <p className="mt-4 font-display text-lg font-bold text-navy">{siteConfig.serviceArea}</p>
+          <p className="mt-3 font-script text-2xl text-brand-red">{siteConfig.trustTagline}</p>
+          <Link href="/book" className="btn-navy mt-8 w-full max-w-xs">
+            Book a time slot
           </Link>
         </div>
       </div>

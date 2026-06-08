@@ -26,6 +26,7 @@ const config: Config = {
       fontFamily: {
         display: ["var(--font-barlow-condensed)", "sans-serif"],
         body: ["var(--font-barlow)", "sans-serif"],
+        script: ["var(--font-caveat)", "cursive"],
       },
     },
   },

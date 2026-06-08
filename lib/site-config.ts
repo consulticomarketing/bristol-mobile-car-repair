@@ -1,6 +1,8 @@
 export const siteConfig = {
   name: "Bristol Mobile Car Repair",
   tagline: "We come to you!",
+  trustTagline: "Local. Reliable. Trusted.",
+  whatsappSubtext: "Quick response • Friendly service",
   domain: "carrepairbristol.co.uk",
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "https://carrepairbristol.co.uk",
   phone: "0117 235 1625",
