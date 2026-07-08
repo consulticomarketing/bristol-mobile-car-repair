@@ -2,8 +2,6 @@ import type { Metadata } from "next";
 import { Barlow, Barlow_Condensed, Caveat } from "next/font/google";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
-import { WhatsAppButton } from "@/components/whatsapp-button";
-import { WhatsAppStickyBar } from "@/components/whatsapp-sticky-bar";
 import { LocalBusinessSchema } from "@/components/local-business-schema";
 import { siteConfig } from "@/lib/site-config";
 import "./globals.css";
@@ -33,7 +31,7 @@ export const metadata: Metadata = {
     template: "%s | Bristol Mobile Car Repair",
   },
   description:
-    "Bristol Mobile Car Repair — professional mobile mechanic covering Bristol & surrounding areas. We come to you at home, work, or roadside. WhatsApp 07802 415533 or call 0117 235 1625 to book.",
+    "Mobile mechanic in Bristol — we come to you at home, work or roadside. Fully insured. Call 0117 235 1625, or WhatsApp 07802 415533.",
   keywords: [
     "mobile mechanic Bristol",
     "mobile car repair Bristol",
@@ -44,7 +42,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Mobile Mechanic Bristol | Bristol Mobile Car Repair",
     description:
-      "Professional mobile mechanic in Bristol. We come to you — home, work, or roadside. WhatsApp 07802 415533 or call 0117 235 1625.",
+      "Car repair that comes to you across Bristol. Fully insured. Call 0117 235 1625.",
     url: siteConfig.siteUrl,
     siteName: siteConfig.name,
     locale: "en_GB",
@@ -62,7 +60,7 @@ export const metadata: Metadata = {
     card: "summary",
     title: "Mobile Mechanic Bristol | Bristol Mobile Car Repair",
     description:
-      "Professional mobile mechanic in Bristol. WhatsApp 07802 415533 or call 0117 235 1625.",
+      "Mobile mechanic in Bristol. Call 0117 235 1625 — we come to you.",
     images: ["/logo.png"],
   },
   robots: {
@@ -81,10 +79,8 @@ export default function RootLayout({
       <body className={`${barlow.variable} ${barlowCondensed.variable} ${caveat.variable} font-body antialiased`}>
         <LocalBusinessSchema />
         <SiteHeader />
-        <main className="pb-16">{children}</main>
+        <main>{children}</main>
         <SiteFooter />
-        <WhatsAppButton />
-        <WhatsAppStickyBar />
       </body>
     </html>
   );

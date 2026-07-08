@@ -9,6 +9,11 @@ export const siteConfig = {
   phoneTel: "tel:01172351625",
   whatsappPhone: "07802 415533",
   whatsappNumber: "447802415533",
+  // Primary CTA is Call; WhatsApp is secondary
+  primaryCta: "call" as const,
+  responseTime: "about 90 minutes",
+  responseTimeShort: "~90 min",
+  insured: true,
   defaultWhatsAppMessage: "Hi, I'd like to book a mobile mechanic in Bristol.",
   serviceArea: "Bristol & surrounding areas",
   owner: "Antonino Vitale",
@@ -22,57 +27,82 @@ export function whatsappUrl(message?: string): string {
 export const services = [
   {
     title: "Servicing",
-    description: "Keep your vehicle running at its best.",
+    description: "Interim and full services with quality parts — done at your home or workplace.",
     icon: "oil",
   },
   {
     title: "Diagnostics",
-    description: "Advanced diagnostics to find the problem fast.",
+    description: "We find the fault fast with professional diagnostic equipment, then explain it clearly.",
     icon: "engine",
   },
   {
     title: "Repairs",
-    description: "Professional repairs carried out at your location.",
+    description: "Brakes, batteries, suspension, sensors and more — fixed at your location where possible.",
     icon: "wrench",
   },
   {
     title: "Pre-MOT Inspections",
-    description: "Make sure your car is ready for its test.",
+    description: "A thorough check before your test so you know what needs fixing and can avoid surprises.",
     icon: "clipboard",
   },
   {
     title: "Roadside Assistance & Repairs",
-    description: "Breakdown? We'll come to you.",
+    description: "Broken down? We’ll come to you and get you moving again whenever we can.",
     icon: "warning",
   },
   {
     title: "Tyre Repairs & Replacements",
-    description: "Puncture repairs and new tyres fitted on the spot.",
+    description: "Puncture repairs and new tyres fitted on the spot — no need to find a tyre shop.",
     icon: "tyre",
   },
 ] as const;
 
 export const whyChooseUs = [
   {
-    title: "Fully Equipped Mobile Workshop",
-    description: "We have the tools & equipment to get the job done.",
+    title: "Fully equipped mobile workshop",
+    description: "We bring the tools and equipment to get the job done properly.",
     icon: "van",
   },
   {
-    title: "Saves You Time",
-    description: "No need to travel — we work around you.",
-    icon: "clock",
-  },
-  {
-    title: "Competitive Pricing",
-    description: "High quality service at fair prices.",
+    title: "Fair, clear pricing",
+    description: "High-quality work at honest prices — no garage waiting around.",
     icon: "pound",
   },
   {
-    title: "Reliable & Professional",
-    description: "Trusted, experienced & fully insured.",
+    title: "Fully insured",
+    description: "Professional, experienced, and fully insured for your peace of mind.",
     icon: "shield",
   },
+] as const;
+
+export const howItWorks = [
+  {
+    step: 1,
+    title: "Call or WhatsApp us",
+    description: "Tell us what’s wrong and where you are. For urgent jobs, give us a call.",
+  },
+  {
+    step: 2,
+    title: "We come to you",
+    description: "Home, work, or roadside across Bristol and surrounding areas.",
+  },
+  {
+    step: 3,
+    title: "Diagnose and fix",
+    description: "We assess the issue and carry out the repair on the spot wherever possible.",
+  },
+] as const;
+
+/** Primary areas shown as chips; rest summarised as “and nearby”. */
+export const featuredServiceAreas = [
+  "Bristol",
+  "Bedminster",
+  "Clifton",
+  "Kingswood",
+  "Fishponds",
+  "Brislington",
+  "Portishead",
+  "Keynsham",
 ] as const;
 
 export const serviceAreas = [

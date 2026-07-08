@@ -17,7 +17,7 @@ export function SiteFooter() {
               className="h-14 w-14 object-contain"
             />
             <p className="mt-3 font-script text-2xl text-white/90">{siteConfig.tagline}</p>
-            <p className="mt-1 font-script text-lg text-brand-red">{siteConfig.trustTagline}</p>
+            <p className="mt-1 text-sm text-white/70">{siteConfig.trustTagline}</p>
             <p className="mt-4 flex items-center gap-2 text-sm text-white/80">
               <LocationIcon className="h-4 w-4 shrink-0 text-brand-red" />
               {siteConfig.serviceArea}
@@ -44,7 +44,7 @@ export function SiteFooter() {
             <h3 className="font-display text-sm font-bold tracking-wide">Contact</h3>
             <ul className="mt-4 space-y-3 text-sm">
               <li>
-                <a href={siteConfig.phoneTel} className="flex items-center gap-2 text-white/80 hover:text-white">
+                <a href={siteConfig.phoneTel} className="flex items-center gap-2 font-semibold text-white hover:text-white/90">
                   <PhoneIcon className="h-4 w-4 text-brand-red" />
                   {siteConfig.phone}
                 </a>

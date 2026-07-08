@@ -6,18 +6,18 @@ import { PhoneIcon, WhatsAppIcon } from "@/components/icons";
 export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 border-b border-navy/10 bg-white shadow-sm">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4 md:px-6">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 md:px-6 md:py-4">
         <Link href="/" className="flex shrink-0 items-center gap-3">
           <Image
             src="/logo.png"
             alt={siteConfig.name}
             width={80}
             height={80}
-            className="h-16 w-16 object-contain md:h-20 md:w-20"
+            className="h-14 w-14 object-contain md:h-16 md:w-16"
             priority
           />
-          <span className="hidden flex-col md:flex">
-            <span className="font-script text-2xl leading-tight text-navy">{siteConfig.tagline}</span>
+          <span className="hidden font-script text-xl leading-tight text-navy md:block lg:text-2xl">
+            {siteConfig.tagline}
           </span>
         </Link>
 
@@ -31,23 +31,20 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-2 sm:gap-3">
-          <a href={siteConfig.phoneTel} className="btn-navy hidden px-4 py-2 text-xs sm:inline-flex">
+          <a href={siteConfig.phoneTel} className="btn-navy px-4 py-2 text-xs sm:text-sm">
             <PhoneIcon className="h-4 w-4" />
-            Call
+            <span className="hidden sm:inline">Call {siteConfig.phone}</span>
+            <span className="sm:hidden">Call</span>
           </a>
           <a
             href={whatsappUrl()}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn-whatsapp px-4 py-2 text-xs"
+            className="btn-secondary px-3 py-2 text-xs sm:px-4"
           >
-            <WhatsAppIcon className="h-4 w-4" />
+            <WhatsAppIcon className="h-4 w-4 text-whatsapp" />
             <span className="hidden sm:inline">WhatsApp</span>
-            <span className="sm:hidden">Chat</span>
           </a>
-          <Link href="/book" className="btn-primary hidden px-4 py-2 text-xs lg:inline-flex">
-            Book
-          </Link>
         </div>
       </div>
     </header>

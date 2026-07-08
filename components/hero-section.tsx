@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { siteConfig, whatsappUrl } from "@/lib/site-config";
-import { CheckIcon, LocationIcon, PhoneIcon, WhatsAppIcon } from "@/components/icons";
+import { CheckIcon, PhoneIcon, WhatsAppIcon } from "@/components/icons";
 
 const benefits = ["No waiting", "No hassle", "No garage visits"] as const;
 
@@ -11,23 +11,20 @@ export function HeroSection() {
       <div className="mx-auto max-w-6xl px-4 md:px-6">
         <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
           <div>
-            <p className="font-script text-2xl text-navy md:text-3xl">{siteConfig.tagline}</p>
+            <p className="text-sm font-semibold uppercase tracking-wide text-navy/60">
+              Mobile mechanic · Bristol
+            </p>
 
-            <div className="mt-4 inline-flex items-center gap-2 rounded-full bg-brand-red px-4 py-1.5 text-xs font-semibold text-white">
-              <LocationIcon className="h-4 w-4" />
-              Home · Work · Roadside
-            </div>
-
-            <h1 className="mt-5 font-display text-4xl font-bold leading-tight tracking-tight text-navy sm:text-5xl lg:text-6xl">
+            <h1 className="mt-3 font-display text-4xl font-bold leading-tight tracking-tight text-navy sm:text-5xl lg:text-6xl">
               Car repair that{" "}
               <span className="text-brand-red">comes to you</span>
             </h1>
 
             <p className="mt-4 max-w-xl text-lg leading-relaxed text-navy/80">
-              Our fully equipped mobile workshop means we can carry out most repairs and services at your location — saving you time and stress.
+              Fully equipped mobile workshop for servicing, diagnostics and repairs — at home, work, or roadside across Bristol and surrounding areas.
             </p>
 
-            <ul className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-x-6 sm:gap-y-2">
+            <ul className="mt-6 flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:gap-x-6">
               {benefits.map((item) => (
                 <li key={item} className="flex items-center gap-2 text-sm font-medium text-navy">
                   <CheckIcon className="h-5 w-5 shrink-0 text-brand-red" />
@@ -36,27 +33,31 @@ export function HeroSection() {
               ))}
             </ul>
 
-            <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-start">
-              <div className="flex flex-col gap-1">
-                <a
-                  href={whatsappUrl()}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-whatsapp text-base"
-                >
-                  <WhatsAppIcon className="h-5 w-5" />
-                  Chat on WhatsApp
-                </a>
-                <span className="text-xs text-navy/60">{siteConfig.whatsappSubtext}</span>
-              </div>
-              <a href={siteConfig.phoneTel} className="btn-secondary text-base">
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+              <a href={siteConfig.phoneTel} className="btn-navy text-base">
                 <PhoneIcon className="h-5 w-5" />
                 Call {siteConfig.phone}
               </a>
-              <Link href="/book" className="btn-primary text-base">
-                Book a time slot
+              <a
+                href={whatsappUrl()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-whatsapp text-base"
+              >
+                <WhatsAppIcon className="h-5 w-5" />
+                WhatsApp
+              </a>
+              <Link
+                href="/book"
+                className="text-center text-sm font-semibold text-navy underline-offset-4 hover:underline sm:text-left"
+              >
+                Or book a time slot
               </Link>
             </div>
+
+            <p className="mt-6 text-sm text-navy/65">
+              Typical reply {siteConfig.responseTimeShort} · Fully insured · We come to you
+            </p>
           </div>
 
           <div>

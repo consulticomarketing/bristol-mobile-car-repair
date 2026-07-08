@@ -1,6 +1,5 @@
-import Link from "next/link";
 import { siteConfig, services, whatsappUrl } from "@/lib/site-config";
-import { ServiceIcon, WhatsAppIcon } from "@/components/icons";
+import { PhoneIcon, ServiceIcon, WhatsAppIcon } from "@/components/icons";
 
 export function ServicesSection() {
   return (
@@ -24,7 +23,11 @@ export function ServicesSection() {
           ))}
         </div>
 
-        <div className="mt-10 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
+        <div className="mt-10 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
+          <a href={siteConfig.phoneTel} className="btn-navy">
+            <PhoneIcon className="h-5 w-5" />
+            Call {siteConfig.phone}
+          </a>
           <a
             href={whatsappUrl("Hi, I'd like to enquire about your mobile mechanic services.")}
             target="_blank"
@@ -32,11 +35,8 @@ export function ServicesSection() {
             className="btn-whatsapp"
           >
             <WhatsAppIcon className="h-5 w-5" />
-            Message us on WhatsApp
+            WhatsApp
           </a>
-          <Link href="/book" className="btn-secondary">
-            Book a time slot
-          </Link>
         </div>
       </div>
     </section>
